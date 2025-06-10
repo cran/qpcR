@@ -36,11 +36,9 @@ Andrej-Nikolai Spiess
 m1 <- pcrfit(reps, 1, 2, l5)
 resplot(m1)
 
-\dontrun{
 ## Using replicates.
 m2 <- pcrfit(reps, 1, 2:5, l5)
 resplot(m2)
-}
 }
 
 \keyword{models}

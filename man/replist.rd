@@ -60,7 +60,7 @@ rl2 <- replist(ml1, group = gl(7, 4), opt = TRUE,
                optPARS = list(crit = "weights"))
 plot(rl2)
 
-\dontrun{
+\donttest{
 ## Remove kinetic outliers,
 ## use first replicate name for output.
 ml3 <- modlist(reps, model = l4)

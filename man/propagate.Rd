@@ -86,7 +86,7 @@ University Science Books (1996), New York.\cr
 
 Evaluation of measurement data - Guide to the expression of uncertainty in measurement.\cr
 JCGM 100:2008 (GUM 1995 with minor corrections).\cr
-\url{https://www.bipm.org/utils/common/documents/jcgm/JCGM_100_2008_E.pdf}.\cr
+\url{https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf}.\cr
 
 \bold{Higher-order Taylor expansion:}\cr
 On higher-order corrections for propagating uncertainties.\cr
@@ -99,7 +99,7 @@ Winzer PJ.\cr
 
 \bold{Matrix algebra for error propagation:}\cr
 An Introduction to Error Propagation: Derivation, Meaning and Examples of Equation Cy = FxCxFx^t.\cr
-\url{www.nada.kth.se/~kai-a/papers/arrasTR-9801-R3.pdf}.\cr
+\url{https://www.research-collection.ethz.ch/handle/20.500.11850/82620}.\cr
 
 Second order nonlinear uncertainty modeling in strapdown integration using MEMS IMUs.\cr
 Zhang M, Hol JD, Slot L, Luinge H.\cr
@@ -151,14 +151,12 @@ shapiro.test(RES1$data.Sim[1:5000, 3])
 qqnorm(RES1$data.Sim[, 3])
 
 ## Using raw data
-## If data is of unequal length,
-## use qpcR:::cbind.na to avoid replication!
 ## Do permutations (swap x and y values)
 ## and simulations.
 EXPR <- expression(x*y)
 x <- c(2, 2.1, 2.2, 2, 2.3, 2.1)
-y <- c(4, 4, 3.8, 4.1, 3.1)
-DF <- qpcR:::cbind.na(x, y)  
+y <- c(4, 4, 3.8, 4.1, 3.1, NA)
+DF <- cbind(x, y)  
 RES2 <- propagate(EXPR, DF, type = "raw", do.perm = TRUE, 
                  do.sim = TRUE, verbose = TRUE)
 RES2$summary

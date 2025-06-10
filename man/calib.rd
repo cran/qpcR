@@ -24,7 +24,7 @@ calib(refcurve, predcurve = NULL, thresh = "cpD2", dil = NULL,
 }
 
 \details{
-\code{calib2} calculates confidence intervals for efficiency, AICc, adjusted \eqn{R^2_{adj}} and the prediction curve concentrations. If single replicates per dilution are supplied by the user, confidence intervals for the prediction curves are calculated based on asymptotic normality. If multiple replicates are supplied, the regression curves are calculated by randomly sampling one of the replicates from each dilution group. The confidence intervals are then calculated from the bootstraped results.
+\code{calib} calculates confidence intervals for efficiency, AICc, adjusted \eqn{R^2_{adj}} and the prediction curve concentrations. If single replicates per dilution are supplied by the user, confidence intervals for the prediction curves are calculated based on asymptotic normality. If multiple replicates are supplied, the regression curves are calculated by randomly sampling one of the replicates from each dilution group. The confidence intervals are then calculated from the bootstraped results.
 }
 
 \value{
@@ -58,16 +58,6 @@ PRED <- modlist(reps, fluo = c(3, 7, 11),
 ## the second derivative maximum of first curve.
 calib(refcurve = CAL, predcurve = PRED, thresh = "cpD2", 
        dil = COPIES, plot = FALSE) 
-
-## Using a defined treshold value.
-#calib(refcurve = CAL, predcurve = PRED, thresh = 0.5, dil = COPIES) 
-
-## Using six dilutions with four replicates/dilution.
-\dontrun{
-#CAL2 <- modlist(reps, fluo = 2:25)
-#calib(refcurve = CAL2, predcurve = PRED, thresh = "cpD2", 
-#      dil = COPIES, group = gl(6,4)) 
-} 
 }
 
 \keyword{models}

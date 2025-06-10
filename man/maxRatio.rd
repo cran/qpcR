@@ -54,10 +54,8 @@ m1 <- pcrfit(reps, 1, 2, l5)
 maxRatio(m1, baseshift = 0.3)     
 
 ## On a 'modlist' using baseline shifting.
-\dontrun{
 ml1 <- modlist(reps, model = l5) 
 maxRatio(ml1, baseshift = 0.5)
-}
 }
 
 \keyword{models}

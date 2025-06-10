@@ -73,10 +73,10 @@ IMPORTANT: When subsequent use of \code{\link{ratiocalc}} is desired, use \code{
      
 \examples{
 ## First 4 runs and return parameters of fit
-## do background subtraction using mean the first 5 cycles.
+## do background subtraction using mean of the first 5 cycles.
 pcrbatch(reps, fluo = 2:5, baseline = "mean", basecyc = 1:5)
 
-\dontrun{
+\donttest{
 ##  First 8 runs, with 4 replicates each, l5 model.
 pcrbatch(reps, fluo = 2:9, model = l5, group = c(1,1,1,1,2,2,2,2))
 

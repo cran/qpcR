@@ -3,15 +3,19 @@ Type: Package
 LazyLoad: yes
 LazyData: yes
 Title: Modelling and Analysis of Real-Time PCR Data
-Version: 1.4-1
-Date: 2018-05-29
-Author: Andrej-Nikolai Spiess <a.spiess@uke.uni-hamburg.de>        
-Maintainer: Andrej-Nikolai Spiess <a.spiess@uke.uni-hamburg.de>
-Description: Model fitting, optimal model selection and calculation of various features that are essential in the analysis of quantitative real-time polymerase chain reaction (qPCR).
+Version: 1.4-2
+Date: 2025-06-05
+Authors@R: person(given = "Andrej-Nikolai",
+                    family = "Spiess",
+                    role = c("aut", "cre"),
+                    email = "draspiess@gmail.com")       
+Description: Sigmoidal model fitting, optimal model selection and calculation of various features that are essential in the analysis of quantitative real-time polymerase chain reaction (qPCR), according to Ritz & Spiess (2008) <doi:10.1093/bioinformatics/btn227> and Spiess et al. (2008) <doi:10.1186/1471-2105-9-221>.
 License: GPL (>= 2)
 Depends: R (>= 2.13.0), MASS, minpack.lm, rgl, robustbase, Matrix
 NeedsCompilation: yes
 Imports: methods
 Repository: CRAN
-Packaged: 2018-06-05 07:13:24 UTC; anspiess
-Date/Publication: 2018-06-14 10:58:00 UTC
+Packaged: 2025-06-06 07:05:43 UTC; User
+Date/Publication: 2025-06-10 13:00:09 UTC
+Author: Andrej-Nikolai Spiess [aut, cre]
+Maintainer: Andrej-Nikolai Spiess <draspiess@gmail.com>

@@ -100,7 +100,7 @@ res4 <- meltcurve(dyemelt, temps = 1, fluos = 2, window = c(75, 86),
 attr(res4[[1]], "quality")
 
 ## Optimizing span and peaks values.
-\dontrun{
+\donttest{
 res5 <- meltcurve(dyemelt[, 1:6], window = c(74, 88), 
                   Tm.opt = c(77.2, 80.1, 82.4, 84.8))
 }

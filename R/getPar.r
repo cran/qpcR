@@ -1,8 +1,7 @@
 getPar <- function(x, type = c("fit", "curve"), cp = "cpD2", eff = "sigfit", ...) 
 {
   type <- match.arg(type)
-  options(expressions = 20000)  
-  
+ 
   if (class(x)[1] == "pcrfit") x <- modlist(x)
   if (class(x)[1] != "modlist") stop("'x' must be either of class 'pcrfit' or 'modlist'!")
   

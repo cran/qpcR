@@ -128,7 +128,7 @@ efficiency(m1, type = "maxRatio", baseshift = 0.2)
 ## of the 'eff' function.
 efficiency(m1, method = "spline")
 
-\dontrun{
+\donttest{
 ## On a modlist with plotting
 ## of the efficiencies.
 ml1 <- modlist(reps, model = l5)

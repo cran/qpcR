@@ -21,7 +21,6 @@ modlist <- function(
   ...
 )
 {
-  options(expressions = 50000)  
   remove <- match.arg(remove) 
   if (!is.numeric(baseline)) baseline <- match.arg(baseline)  
   

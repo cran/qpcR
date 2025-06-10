@@ -59,7 +59,7 @@ Ruijter JM, Ramakers C, Hoogaars WM, Karlen Y, Bakker O, van den Hoff MJ, Moorma
 m1 <- pcrfit(reps, 1, 2, l4)
 sliwin(m1, wsize = 5)
 
-\dontrun{
+\donttest{
 ## Optimizing with window sizes of 4 to 6,
 ## between 0/+2 from lower/upper border, 
 ## and baseline up to 2 standard deviations.

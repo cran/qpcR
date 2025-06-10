@@ -98,7 +98,7 @@ CP1 <- c(15.44, 15.33, 14.84, 15.34, 18.89, 18.71, 18.13, 17.22, 22.06,
 RES1 <- ratioPar(group = GROUP1, effVec = EFF1, cpVec= CP1, refmean = FALSE)
 
 
-\dontrun{
+\donttest{
 ## Same as above, but now we average the two
 ## reference genes, so that we have 2 ratios.
 RES2 <- ratioPar(group = GROUP1, effVec = EFF1, cpVec= CP1, refmean = TRUE)

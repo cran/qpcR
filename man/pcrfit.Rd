@@ -6,7 +6,7 @@
 \title{Workhorse function for qPCR model fitting}
 
 \description{
-This is the workhorse function of the qpcR package that fits one of the available models to qPCR data using (weighted) nonlinear least-squares (Levenberg-Marquardt) fitting from \code{\link{nlsLM}} of the 'minpack.lm' package.
+This is the workhorse function of the qpcR package that fits one of the available models to qPCR data using (weighted) nonlinear least-squares (Levenberg-Marquardt) fitting from \code{nlsLM} of the 'minpack.lm' package.
 }
 
 \usage{
@@ -23,11 +23,11 @@ pcrfit(data, cyc = 1, fluo, model = l4, start = NULL,
   \item{offset}{an offset cycle number from the second derivative cut-off cycle for all \code{MAK} methods. See 'Details' and 'Example'.}
   \item{weights}{a vector with same length as \code{data} containing possible weights for the nonlinear fit, or an expression to calculate weights from. See 'Details'.} 
   \item{verbose}{logical. If \code{TRUE}, fitting and convergence results will be displayed in the console.}
-  \item{...}{other parameters to be passed to \code{\link{nlsLM}}.}     
+  \item{...}{other parameters to be passed to \code{nlsLM}.}     
 }
 
 \details{
-This is a newer (from qpcR 1.3-7 upwards) version of \code{pcrfit}. It is a much simpler implementation containing only the LM-Algorithm for fitting, but this fitting routine has proven to be so robust that other optimization routines (such as in \code{\link{optim}}) could safely be removed. The fitting is done with the new \code{\link{nlsLM}} function of the 'minpack.lm' package, which gives a model of class 'nls' as output.  
+This is a newer (from qpcR 1.3-7 upwards) version of \code{pcrfit}. It is a much simpler implementation containing only the LM-Algorithm for fitting, but this fitting routine has proven to be so robust that other optimization routines (such as in \code{\link{optim}}) could safely be removed. The fitting is done with the new \code{nlsLM} function of the 'minpack.lm' package, which gives a model of class 'nls' as output.  
 
 This function is to be used at the single run level or on replicates (by giving several columns). The latter will build a single model based on the replicate values. If many models should be built on a cohort of replicates, use \code{\link{modlist}} and \code{\link{replist}}.
 

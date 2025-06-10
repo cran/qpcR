@@ -86,7 +86,7 @@ ml2 <- modlist(testdat, model = l5)
 res2 <- KOD(ml2, method = "uni2", remove = TRUE)
 plot(res2, which = "single")
 
-\dontrun{
+\donttest{
 ## Multivariate outliers:
 ## a few runs are identified.
 ml3 <- modlist(reps, model = l5)

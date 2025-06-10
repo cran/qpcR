@@ -9,7 +9,6 @@ weights = NULL,
 verbose = TRUE,  
 ...)
 {            
-  options(warn = -1)   
   if (!exists("control")) control <- nls.lm.control(maxiter = 1000, maxfev = 10000)
   
   ## version 1.3-4: create (stacked) data, depending on replicates
@@ -25,8 +24,7 @@ verbose = TRUE,
   ## define weights for nls
   if (is.null(weights)) WEIGHTS <- rep(1, length(FLUO))
   ## version 1.3-7: use an expression for weights
-  if (is.character(weights)) WEIGHTS <- wfct(weights, CYC, FLUO, model = model,
-                                             start = start, offset = offset, verbose = TRUE)
+  if (is.character(weights)) WEIGHTS <- wfct(weights, CYC, FLUO, model = model, start = start, offset = offset, verbose = TRUE)
   if (is.numeric(weights)) WEIGHTS <- weights
   if (length(WEIGHTS) != length(FLUO)) stop("'weights' and 'fluo' have unequal length!")  
       

@@ -56,7 +56,7 @@ Rutledge RG & Stewart D.\cr
 }
 
 \examples{
-\dontrun{
+\donttest{
 ## Sliding window of size 5 between take-off point 
 ## and 3 cycles upstream of the upper asymptote 
 ## turning point, one standard deviation baseline optimization.

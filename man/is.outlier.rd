@@ -38,7 +38,7 @@ outl <- is.outlier(res1)
 outl
 which(outl)
 
-\dontrun{
+\donttest{
 ## Test for sigmoidal outliers
 ## with the 'testdat' dataset.
 ml2 <- modlist(testdat, model = l5, check = "uni2")

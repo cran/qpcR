@@ -20,7 +20,7 @@ A plotting function for data of class 'pcrfit' (single curves) or 'modlist' (bat
   \item{add}{should the curve be added to an existing plot?}
   \item{col}{an optional color vector for the individual curves. Is recycled to the number of runs in \code{x}.} 
   \item{par2D}{a list containing graphical parameters to change the 2D-plots: \code{\link{plot}}, \code{\link{points}} or \code{\link{lines}}.}
-  \item{par3D}{a list containing graphical parameters to change the 3D-plot: \code{\link{plot3d}}, \code{\link{points3d}}, \code{\link{lines3d}}, \code{\link{axis3d}} or \code{\link{mtext3d}}.}
+  \item{par3D}{a list containing graphical parameters to change the 3D-plot: \code{plot3d}, \code{points3d}, \code{lines3d}, \code{axis3d} or \code{mtext3d}.}
   \item{...}{other parameters for downstream methods.}
 }
 
@@ -61,9 +61,9 @@ plot(ml1, type = "single", col = rep(1:3, each = 4))
 
 ## 3D plots of 'modlist's.
 plot(ml1, type = "3D", col = rep(1:3, each = 4))
-rgl.close()
+close3d()
 
-\dontrun{
+\donttest{
 ## Example for "image" type when
 ## using large data.
 ml2 <- modlist(vermeulen2)

@@ -38,9 +38,9 @@ Averaging of multiple reference genes is accomplished the following way:\cr
 Given \eqn{i} reference genes with \eqn{j} replicates in a sample, all replicates \eqn{r_{ij}} are used for calculating mean \eqn{\mu_{r_i}} and standard deviation \eqn{\sigma_{r_i}} of the threshold cycles and efficiencies. The overall (grand) mean \eqn{\mu_r} and propagated error \eqn{\sigma_r} is calculated using \code{\link{propagate}} with first-order Taylor expansion including covariance: \eqn{\sigma_r = F_{r_i}C_{r_i}F_{r_i}^T}. Finally, a vector of length \eqn{L = n(r_{ij})} containing equidistant numbers \eqn{X = (x_1, x_2, x_3, \ldots x_L)} with mean \eqn{\mu_r} and standard deviation \eqn{\sigma_r} is generated for a new overall reference gene \eqn{r_1}. This is done using the internal function \code{qpcR:::makeStat} which calculates a shifted (\eqn{\mu_r}) and scaled (\eqn{\sigma_r}) Z-transformation on a vector \eqn{x_1 \ldots x_L}:
 \deqn{Z_i = \mu_r + \frac{(x_i - \bar{X})}{\sigma_X} \cdot \sigma_r}
 The new \eqn{Z_i} threshold cycle and efficiency values replace all values of \eqn{r_{ij}} in \code{data}. When using \code{\link{ratiobatch}}, this modified data is then used for the ratio calculation, again using \code{\link{propagate}} to calculate errors for ratios using the \eqn{Z_i} values as mentioned above.\cr
-By using logarithmic identities (\url{http://en.wikipedia.org/wiki/Logarithmic_identities}), it can be shown that the \bold{geometric} mean can be transformed to the \bold{arithmetic} mean by logarithmation (assuming constant \eqn{E}):
+By using logarithmic identities (\url{https://en.wikipedia.org/wiki/Logarithmic_identities}), it can be shown that the \bold{geometric} mean can be transformed to the \bold{arithmetic} mean by logarithmation (assuming constant \eqn{E}):
 \deqn{\left( \prod_{i=1}^n E^{x_i} \right)^{\frac{1}{n}} = \frac{1}{n} \cdot \log_E \left( \prod_{i=1}^n E^{x_i} \right) = \frac{1}{n} \sum_{i=1}^n x_i}
-Hence, \bold{arithmetic} averaging of the threshold cycles \bold{BEFORE} ratio calculation is the same as doing \bold{geometric} averaging on relative quantities \bold{AFTER} ratio calculation. This is demonstrated in 'Examples' and also mentioned in the geNorm manual (\url{http://www.gene-quantification.com/geNorm_manual.pdf}) in Q8 (page 12).
+Hence, \bold{arithmetic} averaging of the threshold cycles \bold{BEFORE} ratio calculation is the same as doing \bold{geometric} averaging on relative quantities \bold{AFTER} ratio calculation. This is demonstrated in 'Examples' and also mentioned in the geNorm manual (\url{https://www.gene-quantification.com/geNorm_manual.pdf}) in Q8 (page 12).
 
 When setting \code{type.eff = "individual"} (default), all efficiencies from replicates of a reference gene in a control/treatment sample \eqn{E(r_{ij})} are used for calculating mean \eqn{\mu_{E(r_i)}} and standard deviation \eqn{\sigma_{E(r_i)}}, the latter being used for calculating a propagated error for all reference gene efficiencies \eqn{\sigma_{E(r)}}. If \code{type.eff = "mean.single"}, all \eqn{E(r_{ij})} values from the replicates are set to the same value \eqn{\mu_{E(r_i)}}, that is, there is no variation assumed between the different \eqn{E(r_{ij})}. In this case, \eqn{\sigma_{E(r_i)} = 0}, so that no error of the replicates is propagated to \eqn{\sigma_{E(r)}}. This results in smaller overall errors of the output, but it can be debated if this is a realistic approach, hence both settings were implemented.
 
@@ -77,7 +77,7 @@ In \code{\link{ratiobatch}}, reference gene averaging can be done automatically 
 }
 
 \examples{
-\dontrun{
+\donttest{
 ## Replacing the reference gene values by
 ## averaged ones in the original data.
 ## => RES1 is new dataset.
@@ -99,7 +99,7 @@ RES1 <- refmean(DAT1, GROUP1, which.eff = "sig", which.cp = "cpD2")
 DAT2 <- pcrbatch(reps, fluo = 2:9, model = l5)
 GROUP2 <- c("r1c1", "r2c1", "r3c1", "g1c1", "r1s1", "r2s1", "r3s1", "g1s1" ) 
 RES2 <- refmean(DAT2, GROUP2, which.eff = "sig", which.cp = "cpD2")
-ratiobatch(RES2, GROUP2_mod, refmean = FALSE)
+ratiobatch(RES2, GROUP2, refmean = FALSE)
 
 ## Comparison between 'refmean' ct-value arithmetic averaging
 ## and 'geNorm' relative quantities geometric averaging
@@ -119,16 +119,8 @@ GROUP3 <- c("r1c1", "r2c1", "r3c1", "g1c1",
             "r1s2", "r2s2", "r3s2", "g1s2",
             "r1s3", "r2s3", "r3s3", "g1s3")
 RES3 <- refmean(DAT3, GROUP3, which.eff = "sig", which.cp = "cpD2")
-ratiobatch(RES3, GROUP3_mod, which.cp = "cpD2",
+ratiobatch(RES3, GROUP3, which.cp = "cpD2",
            which.eff = "sig", refmean = FALSE)
-## Results:
-## r1c1:g1c1:r1s1:g1s1  refmean 1.0497
-##                      geNorm 1.0472 (2.351/2.245)
-## r1c1:g1c1:r1s2:g1s2  refmean 0.0693
-##                      geNorm 0.0695 (0.156/2.245)
-## r1c1:g1c1:r1s3:g1s3  refmean 0.1081
-##                      geNorm 0.1074 (0.241/2.245)
-## Slight differences are due to rounding.
 }
 }
 

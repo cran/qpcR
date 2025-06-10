@@ -93,7 +93,7 @@ Vandesompele J, De Preter K, Pattyn F, Poppe B, Van Roy N, De Paepe A, Speleman 
 }
 
 \examples{
-\dontrun{
+\donttest{
 ## One reference gene, one gene of interest,
 ## one control and one treatment sample with 
 ## 4 replicates each => 1 x Ratio = 1.
@@ -162,19 +162,6 @@ GROUP7 <- c("g1s1", "g1s1", "g1s2", "g1s2",
             "g2c1", "g2c1", "g2c2", "g2c2")
 ratiobatch(DAT7, GROUP7, which.eff = "mak", 
            type.eff = "individual")
-
-## Using external efficiencies from a 
-## calibration curve. Can be supplied by the
-## user from external calibration (or likewise),
-## but in this example acquired by function 'calib'.
-ml1 <- modlist(reps, fluo = 2:25, model = l5)
-DIL <- rep(10^(5:0), each = 4) 
-EFF <- calib(refcurve = ml1, dil = DIL)$eff   
-DAT8 <- pcrbatch(ml1)
-GROUP8 <- c(rep("g1s1", 4), rep("g1s2", 4),
-            rep("g1s3", 4), rep("g1s4", 4), 
-            rep("g1s5", 4), rep("g1c1", 4)) 
-ratiobatch(DAT8, GROUP8, which.eff = EFF)
 }
 }
 

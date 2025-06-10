@@ -1,34 +1,33 @@
-qpcR 1.4 - 1 (29-05-2018)
-Changes and bug-fixes in functions:
+# qpcR 1.4 - 2 (25-05-2025)
+  * fixed some issues so that the package gets reactivated on CRAN
+  * removed 'pcrimport' and 'pcrimport2' functions as these are too complicated to maintain.
+  
+# qpcR 1.4 - 1 (29-05-2018)
+  Changes and bug-fixes in functions:
   * removed a bug in 'plot.pcrfit' that would display an additional line in the graph when setting type = "l".
   * fixed namespace issues and problems with C-registration for CRAN compatibility.
 
-qpcR 1.4 - 0 (15-09-2014) 
-Small update for a scientific paper (=> to comply to reviewer comments...)!
-
-New functions: none
-
-Changes and bug-fixes in functions:
+# qpcR 1.4 - 0 (15-09-2014) 
+  * Small update for a scientific paper (=> to comply to reviewer comments...)
+  New functions: none
+  Changes and bug-fixes in functions:
   * 'modlist' and 'pcrbatch' have acquired new baselining functionality. Baseline values can now be subtracted with several new methods as defined in "baseline" and cycles defined in "basecyc":
-a) a numeric value such as baseline = 0.2 for subtracting from each F_i.
-b) "mean": subtracts the mean of all "basecyc" cycles from each F_i.
-"median": subtracts the median of all "basecyc" cycles from each F_i.
-"lin": creates a linear model of all "basecyc" cycles, predicts P_i over all cycles i from this model, and subtracts F_i - P_i.
-"quad": creates a quadratic model of all "basecyc" cycles, predicts P_i over all cycles i from this model, and subtracts F_i - P_i.
-"parm": extracts the 'c' parameter from the fitted sigmoidal model, subtracts this value from all F_i, and then refits.
-
-qpcR 1.3 - 9 (16-07-2014) 
-
-New functions: none
-
-Changes and bug-fixes in functions:
-	* fixed a bug in 'pcrbatch' that gave an error when using threshold fluorescence values for Eff/Cq estimation.
-	* fixed a wrong example in the doc to 'pcrbatch' with an obsolete model (b3).
+  a) a numeric value such as baseline = 0.2 for subtracting from each F_i.
+  b) "mean": subtracts the mean of all "basecyc" cycles from each F_i.
+  "median": subtracts the median of all "basecyc" cycles from each F_i.
+  "lin": creates a linear model of all "basecyc" cycles, predicts P_i over all cycles i from this model, and subtracts F_i - P_i.
+  "quad": creates a quadratic model of all "basecyc" cycles, predicts P_i over all cycles i from this model, and subtracts F_i - P_i.
+  "parm": extracts the 'c' parameter from the fitted sigmoidal model, subtracts this value from all F_i, and then refits.
+  
+# qpcR 1.3 - 9 (16-07-2014)
+  New functions: none
+  Changes and bug-fixes in functions:
+  * fixed a bug in 'pcrbatch' that gave an error when using threshold fluorescence values for Eff/Cq estimation.
+  * fixed a wrong example in the doc to 'pcrbatch' with an obsolete model (b3).
   * fixed a bug that threw an error when setting smoothing methods in 'pcrbatch' and added an example for usage (thanks to Dan Tenenbaum).
 
-qpcR 1.3 - 8 (01-04-2014) 
-
-New functions: 
+# qpcR 1.3 - 8 (01-04-2014) 
+  New functions: 
 	* included 'expSDM' as a new model that fits an exponential model from 1...SDM. The parameters obtained are => a = N0, Eff = exp(b).
 	* added 8 different smoothers for smoothing qPCR data prior to fitting. 
 	These are are implemented in 'modlist' with parameters to be set with "smoothPAR":
@@ -57,9 +56,9 @@ Changes and bug-fixes in functions:
 Removals:
 	* removed 'batchstat', 'curvemean', 'rep2mod', b3/l3 models, 'calib' function with "tilted threshold curve" (and renamed 'calib2' to 'calib'), 'HQIC', 'meanlist', 'neill.test' and 'pcropt2' because they were of more or less academic value but in practice barely useful.
   
-qpcR 1.3 - 7 (24-09-2012) 
+# qpcR 1.3 - 7 (24-09-2012) 
 
-Gargantuan update! 
+  Gargantuan update! 
 
 New functions:
     *pcrfit has been revamped and is now based solely on the nlsLM function of the "minpack.lm" package. Fitting by this Levenberg-Marquardt implementation is so fast and robust in its convergence characteristics that pre-optimization of starting values by optim could safely be removed.
@@ -84,9 +83,9 @@ Changes and bug-fixes in functions:
     *Added the "basefac" argument to modlist/pcrbatch/efficiency. It is useful in tweaking the baseline value obtained from averaging the baseline cycles. Example: "baseline =?1:10" & "basefac =?0.95" will calculate 0.95 * mean(F1:F10).
     *Modified predict.pcrfit so that predictions from mak2/mak3/cm3/spl3 models don't give gradient errors (because they are not differentiable).
 
-qpcR 1.3 - 6 (21-02-2012)
+# qpcR 1.3 - 6 (21-02-2012)
 
-Gigantomaniac update!
+  Gigantomaniac update!
 
 New functions:
     *After many requests, a function for multiple reference gene normalization has been added (although I'm not really a fan of this approach): refmean. This function averages the expression of several reference genes for the same sample according to the method described by Vandesompele et al. (2002). The implementation in this package is based on ARITHMETIC averaging of the threshold cycles prior to ratio calculation, as opposed to the published method which conducts GEOMETRIC averaging of relative expression values (quantities). Both methods result in the same, due to logarithmic identity of the arithmetic and geometric mean: (prod(Exi))^(1/n) = (1/n) * logE(prod(E^xi)) = (1/n) * sum(xi). See here and the extensive documentation and 'Examples' in the manual that compare this implementation with results from the 'geNorm' software. Essentially, reference genes for the same sample such as "r1c1, r1c1, r2c1, r2c1" are replaced by a vector of same length and equidistant values which have the overall grand mean and standard deviation obtained from the reference set. This is done by internal function qpcR:::makeStat, which calculates a shifted and scaled Z-transformation. This resulting averaged vector is then used in ratiocalc to calculate ratios, hence a complete error propagation treatment is included in the reference gene averaging and ratio calculation (as advocated in Nordgard et al., 2006). The refmean function has been integrated into ratiobatch with refmean =?TRUE, so by default reference gene averaging per sample is turned on.
@@ -112,7 +111,7 @@ Changes and bug-fixes in functions:
     *replist has a new parameter "doFit". If it is set to "FALSE", the replicate data is just aggregated WITHOUT refitting. This can be useful for plotting only the replicate raw data.
     *The manual has been completely overworked for consistent syntax. 
 
-qpcR 1.3 - 5 (11-10-2011)
+# qpcR 1.3 - 5 (11-10-2011)
 
 Tyrannosauric update!
 
@@ -131,7 +130,7 @@ Tyrannosauric update!
     * modlist and replist have been significantly upgraded. A labeling vector can be supplied to modlist, which is automatically updated (that is, labels are removed), when remove = TRUE and certain PCR runs are sigmoidal outliers. This way, labels for defining control genes and genes-of-interest are automatically updated prior to using ratiocalc or ratiobatch. Sigmoidal outlier detection (SOD) is now included in modlist and switched on by default, so that failed runs are automatically tagged. If remove = "fit", they are removed from the final model list (and an optional label vector updated). Parameters can now be supplied to outlier detection (parKOD), smoothing (smoothPAR) and fitting (optPAR). Likewise, replist has now kinetic outlier detection (KOD) included, to either detect / tag kinetic outliers or remove them. The default is being switched off. A new names = "first" option has been added in order to name replicate models by the first run in the replicate set. 
 
 
-qpcR 1.3 - 4 (07-03-2011) 
+# qpcR 1.3 - 4 (07-03-2011) 
 
 Monstrous update!
 
@@ -151,7 +150,7 @@ Monstrous update!
     * Through a collaboration with Gregory Boggy, his mechanistic 'mak2' model described here has been implemented within the usual fitting framework as mak2. As a further extension, we developed a mak3 model which improves the performance of mak2 by adding a slope parameter. See '?mak3' for details and also examples The advantage of these implicit models (meaning that the fluorescence is not modeled as being a function the cycle numbers but from the fluorescence value of the preceeding cycle: F(n) = F(n-1) + k*log(F(n-1)/k) ), is that F(0) is deduced from a nonlinear least-squares fitting and makes efficiencies/threshold cycles superfluous. The estimated quantity D0 can be directly used for calibration curve analysis (see paper) and even for direct calculation of expression ratios by R = D01/D02. Because of this, all important functions pcrfit, mselect, pcrbatch, ratiocalc and ratiobatch have been modified to include this model. Please read the documentation to these functions to get more information. 
 
 
-qpcR 1.3 - 3 (03-11-2010) 
+# qpcR 1.3 - 3 (03-11-2010) 
 
     *Added dataset 'boggy' from Boggy et al. (2010). 
     *Implemented a function for the import of data obtained from ABI instruments (qpcR:::ABImport()). This is still experimental, hence no documentation.
@@ -163,25 +162,25 @@ qpcR 1.3 - 3 (03-11-2010)
     *Added a function for melting curve analysis (meltcurve). It can automatically analyze melting fluorescence data from a dataframe containing temperature and corresponding fluorescence values. The melting curves are smoothed, first derivatives are calculated and peaks automatically detected. A graphical output is given as a plot matrix of the single runs and the Tm values of the products are returned as a list.
 
 
-qpcR 1.3 - 2 (07-09-2010) 
+# qpcR 1.3 - 2 (07-09-2010) 
 
     *Fixed a bug in pcrfit when NA's are present in the fluorescence values. The new version can now handle datasets with unequal number of fluorescence values (i.e. two qPCR runs with 40 and 45 cycles).
     *In order to handle unequal length data, I have implemented the functions cbind.na, rbind.na and data.frame.na, which can create and bind matrices from unequal length vectors. Instead of the R generic functions cbind, rbind and     data.frame which replicate the vector values to length or give a stop, these three new functions fill to maximum     occuring length with NA's before calling the generics. Actually, I think these are quite useful outside of     qPCR?analysis...
     *Added function baseline which, if a six-parameter model of type l6 or b6 was used, subtracts the shift (parameter c) and baseline slope (parameter k) value from the original data and also optionally refits the baselined data with a new model. This is experimental...
     *Added function qpcR.news() which displays the latest changes (the same as written here).
 
-qpcR 1.3 - 1 (19-08-2010) 
+# qpcR 1.3 - 1 (19-08-2010) 
 
     *Fast update! Added 'minqa'?(minimum quadratic approximation) as a new option for pcrfit. This is essentially a derivative free optimization method that might succeed in fitting curves where other methods fail...
     *modlist now tags the names of runs in case of failed fitting (*name*) and can also optionally remove them. In addition, SOD also tags the names (**name**) in case that the runs lack sigmoidal curvature. 
     *plot.pcrfit has been revamped, so that all graphical parameters can be tweaked. It now also displays failed fitting with RED names and outliers as defined by KOD or SOD with BLUE?names.
 
-qpcR 1.3 - 0 (16-08-2010) 
+# qpcR 1.3 - 0 (16-08-2010) 
 
     *Added more functionality in respect to 'outlier detection'. Function SOD identifies 'bad' runs (those that failed to really amplify) by inspecting if the amplification curve has any sigmoidal structure. It does so by checking if the first derivative maximum of the curve is within the next 10 cycles of the second derivative maximum. I had a look at several hundered curves and noticed that the FDM is usually never more than 3 cycles away from the SDM if amplification occurs (have a look at the documentation to this function!). It is unpublished, but works well anyhow. rep2mod is a new function to convert an object of class 'replist' back to a 'modlist'?preserving the grouping structure as an attribute. This can be useful sometimes...
     *To handle the new SOD function, modlist, replist, is.outlier and plot.pcrfit have been modified to show information on those runs that were tagged as 'outlier'.
 
-qpcR 1.2 - 9 (26-07-2010) 
+# qpcR 1.2 - 9 (26-07-2010) 
 
     *sliwin failed when some fluorescence values were 0 (because of log(0)?=?-Inf).  This was fixed.
     *ratiocalc now delivers an error message if propagate fails.
@@ -190,7 +189,7 @@ qpcR 1.2 - 9 (26-07-2010)
     *Rsq now returns R2 for weighted fits (of class 'nls', 'lm', 'glm', 'nlme', 'drc' etc).
     *Added l6 and b6 as six-parameter log-logistic and logistic models. The additional term k?* x is supposed to model the baseline region better. See under ?b6. Again, I'm investigating this... 
 
-qpcR 1.2 - 8 (18-06-2010) 
+# qpcR 1.2 - 8 (18-06-2010) 
 
     * BIG update! Added qpcR:::counter and qpcR:::fetchData as convenience functions.  
     * Added a 'lack-of-fit test' (LOF.test) which tests the nonlinear model against a more general one-way ANOVA model and from a likelihood ratio test (using F- and chi-square distributions, respectively).
@@ -199,21 +198,21 @@ qpcR 1.2 - 8 (18-06-2010)
     * Removed the qpcR version of the Bayesian Information Criterion (BIC) and it uses now the version from the nlme package. 
     * Added ratiobatch: This should be very interesting as it is an extension of ratiocalc to a batch format, enabling ratio calculations in a 96- or 384-well plate for setups with different numbers of controls/treatment samples/reference genes/genes-of-interest. The user can select the type of combinations that are done, define the samples in a manner of r1c2 (reference gene 1 in sample 2) or more conveniently, import the data whereby the sample identification is done automatically from the column headers. That was a hard one because of the sample identification by regular expressions...please provide feedback if this works in all scenarios!
 
-qpcR 1.2 - 7 (03-05-2010)
+# qpcR 1.2 - 7 (03-05-2010)
 
     * maxRatio has been modified to be in complete concordance with the original paper. The method now combines a five-point convolution for baseline filtering, followed by a cubic spline method. This version has been approved by the original author (Eric Shain).
     * Added fitchisq which calculates chi-square, reduced chi-square and chi-square fit probability for many fitting methods such as 'pcrfit', 'lm', 'glm', 'nls' or any other method with a call and formula component.
     * Removed 'rgenoud' from the package (one of the methods to supply starting values to pcrfit) because it is not supported by version 2.11.0.
 
-qpcR 1.2 - 6 (01-03-2010)
+# qpcR 1.2 - 6 (01-03-2010)
 
     * This update goes under "Pimp my ratio analysis". ratiocalc and propagate have been beautified in respect to nicer looking graphs. Also a less verbose output is given and all collected statistics are now under ...$summary (i.e. mean, median, confidence interval, permutation p-values).
 
-qpcR 1.2 - 5 (19-02-2010)
+# qpcR 1.2 - 5 (19-02-2010)
 
     * Small update. Added a framework for identifying qPCR runs that deviate within a group of replicates. KOD conducts Kinetic Outlier Detection by either the method described in Bar et al. (2003), i.e. using a leave-one-out approach and comparison to the normal distribution of the remaining runs, or by using Partitioning Around Medoids in which outliers are found by giving a distinct second cluster with cluster width 0. Outliers can be removed automatically from the batch. is.outlier returns a vector with logicals for each of the runs.
 
-qpcR 1.2 - 4 (25-01-2010)
+# qpcR 1.2 - 4 (25-01-2010)
 
     * 'pcrfit', 'modlist', 'pcrbatch' and 'replist' can now handle fitting errors or missing values without terminating.
     * 'curvemean' now has a new kind of averaging function (ct.mean) which calculates a threshold cycle from replicate experiments that correlates with the averaged initial copy numbers. See documentation for details.
@@ -221,18 +220,18 @@ qpcR 1.2 - 4 (25-01-2010)
     * model selection by 'mselect' can now also be done using the chi-square fit probability.
     * 'replist' can now do model selection on the model containing replicates. 
 
-qpcR 1.2 - 3 (06-11-2009)
+# qpcR 1.2 - 3 (06-11-2009)
 
     * 'calib' and 'calib2' now plot the replicates of dilutions in rainbow colours.
     * Added the chi-square fit probabilty as a new measure for goodness-of-fit. 
 
-qpcR 1.2 - 2 (21-09-2009) small update, same version number
+# qpcR 1.2 - 2 (21-09-2009) small update, same version number
 
     * 'pcrfit' now delivers optimized starting values for 'nls' from the 'Levenberg-Marquardt' algorithm (nls.lm). Very robust against fitting errors and lightning fast (a batch of 120 PCRs in 3 seconds)!
     * Fixed a bug in 'ratiocalc' when using no replicates.
     * 'ratiocalc's internal analysis was revamped and is faster now.
 
-qpcR 1.2 - 2 (04-09-2009)
+# qpcR 1.2 - 2 (04-09-2009)
 
     * 'pcrfit' can now do robust and weighted nonlinear fitting.
     * Fixed a bug in 'ratiocalc' when using different numbers of replicates in sample/control group.
@@ -240,7 +239,7 @@ qpcR 1.2 - 2 (04-09-2009)
     * Added a switch to 'pcrGOF' for optionally calculating the PRESS P2.
     * 'curvemean' can now calculate a curve based on the averaged expression values => mean(efficiencycycle). 
 
-qpcR 1.2 - 1 (11-08-2009) a major update...
+# qpcR 1.2 - 1 (11-08-2009) a major update...
 
     * The package has been completely revamped. It has been made independent of package drc and the fitting routine is now based on 'nls', which in turn gets sensible starting parameters obtained from 'optim' or a genetic algorithm.
     * Added adjusted R-square and BIC as measures.
@@ -250,7 +249,7 @@ qpcR 1.2 - 1 (11-08-2009) a major update...
     * Added the generic functions 'plot', 'predict' and 'update'.
     * Added a function to simulate qPCR data starting from a fitted curve ('pcrsim') that can simulate various homo/heteroscedastic noise structures. 
 
-qpcR 1.1 - 8 (26-03-2009)
+# qpcR 1.1 - 8 (26-03-2009)
 
     * fixed a bug in 'confband' (A nice person at the qPCR 2009 congress made me aware of it...).
     * altered all functions to use 'drm' of the 'drc' package, as 'multdrc' is now defunct.
@@ -258,29 +257,29 @@ qpcR 1.1 - 8 (26-03-2009)
     * Added 'calib2', an enhanced version of 'calib'. This function will do a complete iterative search through all intercepts/slopes and find the combination that maximizes the linearity of the calibration regression curve (by selecting the combination with lowest Akaike Information Criterion, AIC).
     * Coming up soon...=> dat2rest for porting 'pcrbatch' or 'modlist' data to REST. And an improved 'ratiocalc' with geometric averaging of multiple housekeeping genes. Stay tuned! 
 
-qpcR 1.1 - 7 (22-09-2008)
+# qpcR 1.1 - 7 (22-09-2008)
 
     * Added function 'maxRatio' which does an analysis according to Shain et al.
     * 'modlist' and 'pcrbatch' have changed a little in syntax. 'pcrbatch' can now also take a list of class 'modlist' as starting data. 
 
-qpcR 1.1 - 6 (19-09-2008)
+# qpcR 1.1 - 6 (19-09-2008)
 
     * 'pcrbatch' and 'modlist' can now do background subtraction by using the mean fluorescence of a user defined window within the ground phase.
     * Added function 'Cy0' which is an alternative to the crossing point/threshold cycles as described in Guescini et al. The x-axis intersection of the tangent to the first derivative maximum is calculated for this. 'efficiency' was altered to implement this function, such that the qPCR efficiency can be deduced at this point. 
 
-qpcR 1.1 - 5 (20-08-2008)
+# qpcR 1.1 - 5 (20-08-2008)
 
     * 'mchoice' can now also do model selection based on likelihood ratios (nested models) and Akaike weights (non-nested models). All other functions that use 'mchoice', such as 'modlist'/'pcrbatch'/'pcropt1' can now employ these two new criteria.
     * Added a few more criteria for goodness-of-fit and model selection, such as 'RSS' (residual sum-of-squares), 'akaike.weights' and 'LR' (likelihood ratios).
     * A function for a barplot of the residuals from any fit using colour coding from the data values was added. Not so relevant, but looks quite nice...
     * Added two high quality datasets from Guescini et al. (2008): 'guescini1' is a dilution dataset (7 steps with 12 replicates) and 'guescini2' is a set with decreasing efficiency by altering the amount of PCR mix. 
 
-qpcR 1.1 - 4 (15-06-2008)
+# qpcR 1.1 - 4 (15-06-2008)
 
     * Added Allen's PRESS (Prediction Sum-Of-Squares) statistic, which is a leave-one-out refitting and prediction method. Works for all regression models of class 'lm', 'glm', 'nls' and 'drc' (and maybe others...)
     * fixed a few bugs in the t-test method within 'ratiocalc'. 
 
-qpcR 1.1 - 3 (09-06-2008)
+# qpcR 1.1 - 3 (09-06-2008)
 
     * 'propagate' got another error type: errEvalSim is the averaged pure (unpropagated) error of the evaluated expressions from the Monte Carlo simulation. This is a good substitute for the propagated error (errProp and errPropSim) if there is a strong deviation from normality, which is likely to be the case in qPCR data.
     * 'ratiocalc' can now use errEvalSim. It also calculates now t-tests based either on the crossing points or on efficiencycrossing points. If reference PCRs are supplied the t-tests are done on the delta-ct's.
@@ -288,50 +287,50 @@ qpcR 1.1 - 3 (09-06-2008)
     * 'modlist' can now normalize the raw fluorescence values within [0, 1].
     * Added new function 'curvemean'. This should be useful for averaging multiple control (housekeeping) PCRs. In contrast to existing methods such as the geNorm software, not only the threshold cycles are averaged but the complete batch of curves, such that the resulting curve is an average of all curves at any cycle x. The averaged curve is then modelled (i.e. by sigmoidal fit) and the averaged parameters are calculated from the new model. 
 
-qpcR 1.1 - 2 (29-05-2008)
+# qpcR 1.1 - 2 (29-05-2008)
 
     * 'ratioplot' can now display a 'hanging bar' plot with ratios < 1 (downregulated) on a same negative scale. Also fixed a few minor bugs. 
 
-qpcR 1.1 - 2 (22-05-2008)
+# qpcR 1.1 - 2 (22-05-2008)
 
     * 'propagate' now also returns the standard ('unpropagated') error from averaging all single evaluated expressions.
     * 'ratiocalc' can now take any numeric constant [1,2] as a fixed efficiency value. Additionally, all combinations or permutations using repeats or not can be used for iterating through all ratios. The sample size is also now returned. Fixed a bug in the column name output.
     * Added function 'ratioplot' which displays the results from 'ratiocalc' as a barchart with error bars that can be defined from the different error outputs. The data can also be normalized by setting a control column to 1. 
 
-qpcR 1.1 - 1 (13-05-2008)
+# qpcR 1.1 - 1 (13-05-2008)
 
     * 'modlist' can now do model selection and also returns a 'names' slot from the column names of the input data.
     * 'pcrbatch' has now the default settings smoothing = "none" and opt = FALSE. Also fixed a bug which disallowed repetitive column names.
     * Added function 'ratiocalc'. This aids in high-throughput data analysis together with 'modlist' or 'pcrbatch'. For the latter two functions, ratios and their propagated errors are calculated from all pairwise combinations of target gene PCRs. Replicates can be defined, and if reference data is given, the ratios are normalized against these. Heavily uses the 'propagate' function, such that also Monte Carlo simulations of the ratios/errors can be conducted. The user will find the values of the propagated errors often quite frustrating: In many cases the errors are of higher value than the ratio itself! This is due to the non-linear propagation of ratio calculation using exponential functions. Examples can be found within the function documentation. In case of reference data, the partial derivatives number is quite high and the resulting errors sum up to high values. Maybe this questions the use of error propagation in qPCR analysis anyhow...Comments are welcome! 
 
-qpcR 1.1 - 0 (24-04-2008)
+# qpcR 1.1 - 0 (24-04-2008)
 
     * 'AICc', 'Rsq', 'resVar' and 'RMSE' now work for all models with class "drc", "lm", "glm", "nls" or any other method with 'coefficients' and 'residuals'.
     * 'expfit' has been removed and 'expfit2' migrated to 'expfit'. Fitting an exponential model along the complete curve and identifying the region with minimum residual variance was not robust enough... Instead, 'expfit' now has three different methods for identifying the exponential region: the 'studentized outlier' method as in Tichopad et al., the 'midpoint' method as in Peirson et al. or by subtracting the difference of cpD1 and cpD2 from cpD2 ('ERBCP' method, Spiess unpublished). All three methods give fairly the same results.
     * 'pcrbatch' can now return the fitted parameters, if desired.
     * Added 'propagate' as a function for gaussian error propagation. It can calculate the propagated error for any function using raw replicated data or statistical summary data (mean, s.d.). The error can be propagated with a covariance matrix, if independency does not hold. Additionally, to validate if the propagated error follows a normal distribution (which is often not the case...), a Monte Carlo simulation from a normal distribution of the starting variables can be conducted. Also, a multivariate normal distribution using the same covariance as in the matrix can be used within the simulation process. The evaluated function with its (simulated) error(s) can be returned, and used for subsequent analysis of normality, i.e. Shapiro-Wilks test. See examples in the function documentation for use with replicated qPCR data! 
 
-qpcR 1.0 - 6 (06-02-2008)
+# qpcR 1.0 - 6 (06-02-2008)
 
     * 'expfit', 'expfit2' and 'sliwin' now return values for the initial template fluorescence (F0).
     * 'expfit' has been made more robust by defining bounds [1.5/2.0] for the efficiency, which assists in finding the best exponential window. 
 
-qpcR 1.0 - 5 (17-01-2008)
+# qpcR 1.0 - 5 (17-01-2008)
 
     * The 'expcomp' function is now based on the studentized outlier method (as in 'expfit2') and returns the RMSEs of all 14 sigmoidal models in ascending order.
     * Added another high quality dilution dataset with replicates, acquired with a Stratagene Mx3000 system. 
 
-qpcR 1.0 - 4 (10-12-2007)
+# qpcR 1.0 - 4 (10-12-2007)
 
     * The 'efficiency' function was updated and now calculates the initial template fluorescence (F0) from an exponential model utilizing a user-defined point of the PCR efficiency curve (i.e. second-derivative maximum or the maximum efficiency). If calibration data such as molecule number is given, a conversion factor for optical calibration is calculated.
     * Added the function 'modlist' which coerces the nonlinear models from qPCR runs of a dataframe into a list. Handy if a function should be applied to many curves (via 'lapply' or 'sapply').
     * Changed 'pcropt' into 'pcropt1'. This function now does not only eliminate cycles in the plateau phase but also in the ground phase, thereby cycling through all possible combinations. Important parameters such as AICc, residual variance, efficiency and F(0) are calculated and returned as a dataframe. 
 
-qpcR 1.0 - 3 (27-11-2007)
+# qpcR 1.0 - 3 (27-11-2007)
 
     * added two functions from Information Theory. The bias-corrected AIC ('AICc') was added to all fitting functions for enhanced estimation with small sample sizes, which is of course intrinsic to qPCR data due to the limited number of cycle values. See Hurvich CM & Tsai CL (1989) Regression and Time Series Model Selection in Small Samples Biometrika 76, 297-307. The evidence ratio ('evidence') of two models can be calculated from the AIC or AICc values in order to conduct a selection for models that are not necessarily nested (i.e. 'l5' vs. 'b5'). 
 
-qpcR 1.0 - 2 (21-11-2007)
+# qpcR 1.0 - 2 (21-11-2007)
 
     * 'pcrbatch' is now more robust against fitting errors and the output is more appealing.
     * added function 'pcrimport' for simplifying the import of qPCR data from files or clipboard.
@@ -339,12 +338,12 @@ qpcR 1.0 - 2 (21-11-2007)
     * added a second high-quality dilution dataset ('reps2').
     * 'calib' has a new (very interesting) function: The threshold value ('crossing point') is iterated from the first derivative maximum to the ground phase and for each iteration the Akaike Information Criterion of the dilution regression curve is calculated. Subsequently, the fluorescence vs. AIC is plotted and the threshold cycle which maximizes the regression curve is displayed. This value can be significantly different than the classical threshold cycles as given by the quantification softwares or the second derivative maximum. Try it out (comments requested)! 
 
-qpcR 1.0 - 1 (23-10-2007)
+# qpcR 1.0 - 1 (23-10-2007)
 
     * the two expfit methods ('expfit', 'expfit2') now return the fitted model and display F(n)/F(n-1) for each point within the exponential region.
     * added the 'expcomp' function: Fitting of 14 different sigmoidal models and calculation of the root-mean-squared-error in the exponential region of the qPCR curve. The best three models are returned.
     * renamed 'pcrset' to 'pcrbatch' 
 
-qpcR 1.0 - 0 (15-09-2007)
+# qpcR 1.0 - 0 (15-09-2007)
 
     * The first version and thus no changes or updates! 

@@ -109,7 +109,7 @@ ml6 <- modlist(reps, model = l5, smooth = "ema",
                smoothPAR = list(alpha = 0.5))
 plot(ml6)
 
-\dontrun{
+\donttest{
 ## Use one of the mechanistic models
 ## get D0 values.
 ml7 <- modlist(reps, model = mak3)

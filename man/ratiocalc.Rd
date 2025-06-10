@@ -116,7 +116,7 @@ RES1 <- ratiocalc(DAT1, group = GROUP1, which.eff = "sli",
                  type.eff = "individual", which.cp = "cpD2")       
 RES1$summary
 
-\dontrun{
+\donttest{
 ## Gets even better using averaged efficiencies 
 ## over all replicates.
 ## p-value indicates significant upregulation in 

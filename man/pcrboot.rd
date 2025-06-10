@@ -70,7 +70,6 @@ Roy T.\cr
 \examples{
 ## Simple bootstrapping with
 ## too less iterations...
-par(ask = FALSE)
 m1 <- pcrfit(reps, 1, 2, l4)
 pcrboot(m1, B = 20)
 

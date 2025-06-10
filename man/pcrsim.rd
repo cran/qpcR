@@ -66,7 +66,7 @@ m1 <- pcrfit(reps, 1, 2, l4)
 res1 <- pcrsim(m1, error = 0.2, nsim = 20, 
                fitmodel = list(l4, l5))
 
-\dontrun{
+\donttest{
 ## Use heteroscedastic noise typical for 
 ## qPCR: more noise at lower fluorescence.
 res2 <- pcrsim(m1, error = 0.01, errfun = function(y) 1/y,
